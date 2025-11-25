@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Work Wise ADHD Limited — Created by Mags Wilder">
+  <meta name="description" content="Focus Forward: a professional interactive ADHD workbook designed by Work Wise ADHD Limited to help busy professionals plan, focus, and thrive.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>Focus Forward – Interactive Workbook</title>
+    <style>
+    :root {
+      --brand-purple: #4c2e91;
+      --brand-orange: #f15a29;
+      --brand-blue: #2ca8e0;
+      --brand-green: #6eb92b;
+      --brand-primary: var(--brand-purple);
+      --brand-accent: var(--brand-orange);
+      --brand-success: var(--brand-green);
+      --brand-highlight: var(--brand-blue);
+      --bg: #ffffff;
+      --card: #ffffff;
+      --ink: #222222;
+      --muted: #555555;
+      --accent: var(--brand-primary);
+      --stroke: #deddea;
+      --focus: rgba(76, 46, 145, 0.25);
+      --shadow: 0 12px 28px rgba(26, 16, 63, 0.12);
+      font-family: "Atkinson Hyperlegible", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-family: "Atkinson Hyperlegible", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body.overlay-open {
+      overflow: hidden;
+    }
+
+    body[data-theme="dark"] {
+      --bg: #0f1119;
+      --card: #171a2b;
+      --ink: #f6f7ff;
+      --muted: #b3bad2;
+      --stroke: #2a2f45;
+      --shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    a:hover,
+    a:focus-visible {
+      text-decoration: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 5vw;
+      background: linear-gradient(to right, var(--brand-purple), var(--brand-orange), var(--brand-blue), var(--brand-green));
+      color: #fff;
+    }
+
+    .logo-full {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-image {
+      width: 130px;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .logo-type p {
+      margin: 0;
+      letter-spacing: 0.02em;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .logo-type h1 {
+      margin: 4px 0 0;
+      font-size: 38px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .header-text {
+      font-size: 18px;
+      max-width: 620px;
+      color: rgba(255, 255, 255, 0.95);
+      margin: 4px 0 0;
+    }
+
+    .header-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .header-actions .btn-outline {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .eyebrow {
+      letter-spacing: 0.08em;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0 0 0.35rem;
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(250, 250, 250, 0.95);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      backdrop-filter: blur(10px);
+      padding: 0.75rem 5vw;
+      box-shadow: 0 10px 25px rgba(18, 9, 45, 0.08);
+    }
+
+    body[data-theme="dark"] .top-nav {
+      background: rgba(15, 17, 25, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .top-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .top-nav a {
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      color: var(--ink);
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease, border 0.2s ease;
+    }
+
+    .top-nav a:hover,
+    .top-nav a:focus-visible,
+    .top-nav a.active-link {
+      background: rgba(123, 78, 255, 0.12);
+      border-color: rgba(123, 78, 255, 0.3);
+      color: var(--brand-primary);
+    }
+
+    body[data-theme="dark"] .top-nav a {
+      color: var(--ink);
+    }
+
+    .nav-progress {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .nav-progress-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .nav-progress-fill {
+      display: block;
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--brand-primary), var(--brand-highlight));
+      transition: width 0.4s ease;
+    }
+
+    .toolbar {
+      margin: -1.2rem 5vw 2rem;
+      padding: 1rem 2rem;
+      background: #fff;
+      border-radius: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .toolbar .note {
+      margin-left: auto;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .toolbar .autosave-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .toolbar .autosave-toggle input {
+      width: 18px;
+      height: 18px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 0.65rem 1.35rem;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      background: var(--brand-primary);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(92, 106, 196, 0.25);
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--brand-primary);
+      border: 1px solid rgba(92, 106, 196, 0.5);
+      box-shadow: none;
+    }
+
+    .btn-muted {
+      background: #eef0fb;
+      color: var(--brand-primary);
+      box-shadow: none;
+    }
+
+    .btn-small {
+      padding: 0.45rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .toolbar select {
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      padding: 0.5rem 1rem;
+      font: inherit;
+      background: #fff;
+    }
+
+    .format-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    body[data-theme="dark"] .logo-full {
+      background: #1c1f33;
+    }
+
+    body[data-theme="dark"] .logo-image {
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    body[data-theme="dark"] .toolbar select {
+      background: #0f1220;
+      color: var(--ink);
+      border-color: var(--stroke);
+    }
+
+    body[data-theme="dark"] .toolbar,
+    body[data-theme="dark"] .top-nav {
+      background: #181b2c;
+    }
+
+    main {
+      padding: 2.5rem 5vw 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .workbook-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .section-header {
+      background: var(--card);
+      padding: 1.75rem;
+      border-radius: 1.25rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      border-left: 6px solid transparent;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .section-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: var(--brand-primary);
+    }
+
+    .section-header[data-section="1"]::before {
+      background: var(--brand-purple);
+    }
+
+    .section-header[data-section="2"]::before {
+      background: var(--brand-orange);
+    }
+
+    .section-header[data-section="3"]::before {
+      background: var(--brand-blue);
+    }
+
+    .section-header[data-section="4"]::before {
+      background: var(--brand-green);
+    }
+
+    .section-header[data-section="5"]::before {
+      background: var(--brand-orange);
+    }
+
+    .section-header[data-section="6"]::before {
+      background: var(--brand-blue);
+    }
+
+    .section-header.completed {
+      border-color: var(--brand-success);
+      transform: translateY(-2px);
+    }
+
+    .section-header.completed .section-title h2::after {
+      content: "✓";
+      margin-left: 0.5rem;
+      font-size: 1rem;
+      color: var(--brand-success);
+    }
+
+    .section-header[data-section="1"] .section-symbol {
+      background: rgba(123, 78, 255, 0.15);
+    }
+
+    .section-header[data-section="2"] .section-symbol {
+      background: rgba(255, 138, 61, 0.18);
+    }
+
+    .section-header[data-section="3"] .section-symbol {
+      background: rgba(61, 169, 252, 0.2);
+    }
+
+    .section-header[data-section="4"] .section-symbol {
+      background: rgba(108, 203, 95, 0.2);
+    }
+
+    .section-header[data-section="5"] .section-symbol {
+      background: rgba(255, 138, 61, 0.18);
+    }
+
+    .section-header[data-section="6"] .section-symbol {
+      background: rgba(61, 169, 252, 0.2);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+    }
+
+    .section-progress {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .section-progress__bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .section-progress__bar span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--brand-primary);
+    }
+
+    .card {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 1.2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .nested-card,
+    .mini-card {
+      background: rgba(92, 106, 196, 0.04);
+      border: 1px solid var(--stroke);
+      border-radius: 1rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .field-label {
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    textarea,
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    select {
+      width: 100%;
+      border-radius: 0.85rem;
+      border: 1px solid var(--stroke);
+      padding: 0.8rem 1rem;
+      font: inherit;
+      background: #fdfdfd;
+      transition: border 0.2s ease, box-shadow 0.2s ease;
+      resize: vertical;
+    }
+
+    textarea:focus,
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--focus);
+    }
+
+    textarea.auto {
+      min-height: 4em;
+    }
+
+    .content-editable[data-placeholder]:empty::before {
+      content: attr(data-placeholder);
+      color: var(--muted);
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .checklist label {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--stroke);
+      border-radius: 0.85rem;
+      background: rgba(92, 106, 196, 0.04);
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 1rem;
+      border: 1px solid var(--stroke);
+      background: #fff;
+      padding: 0.75rem;
+    }
+
+    .table-wrapper table {
+      min-width: 640px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--stroke);
+      padding: 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f3fb;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    td[contenteditable="true"] {
+      background: #fff;
+      cursor: text;
+    }
+
+    .add-row {
+      align-self: flex-start;
+    }
+
+    .muted-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .section-footer {
+      padding: 1rem;
+      border-radius: 1rem;
+      background: rgba(92, 106, 196, 0.05);
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    body[data-theme="dark"] .section-footer {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .affirmation {
+      margin: 1.5rem 0;
+      font-weight: 600;
+      color: var(--brand-primary);
+      text-align: center;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 10, 24, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      z-index: 30;
+      transition: opacity 0.3s ease;
+    }
+
+    .overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .overlay-card {
+      background: var(--card);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .overlay-card h2 {
+      margin-top: 0;
+    }
+
+    .overlay-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .summary-content {
+      max-height: 60vh;
+      overflow-y: auto;
+      border: 1px solid var(--stroke);
+      border-radius: 1rem;
+      padding: 1rem;
+      margin-top: 1rem;
+      background: rgba(0, 0, 0, 0.03);
+    }
+
+    .summary-content input,
+    .summary-content textarea,
+    .summary-content select {
+      width: 100%;
+      pointer-events: none;
+      border: 1px solid var(--stroke);
+      border-radius: 0.75rem;
+      padding: 0.5rem 0.75rem;
+      background: #fff;
+      margin-bottom: 0.75rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--brand-primary);
+      color: #fff;
+      padding: 0.85rem 1.3rem;
+      border-radius: 999px;
+      box-shadow: 0 18px 35px rgba(18, 9, 32, 0.28);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 60;
+      pointer-events: none;
+      font-weight: 600;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      padding: 2rem 5vw 3rem;
+      background: #111;
+      color: #cfd3e3;
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--brand-green);
+    }
+
+    @media (max-width: 720px) {
+      .table-wrapper {
+        padding: 0.5rem;
+      }
+
+      .table-wrapper table {
+        min-width: 100%;
+        display: block;
+      }
+
+      .table-wrapper thead {
+        display: none;
+      }
+
+      .table-wrapper tr {
+        display: block;
+        border: 1px solid var(--stroke);
+        border-radius: 0.75rem;
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+      }
+
+      .table-wrapper td {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        padding: 0.35rem 0;
+      }
+
+      .table-wrapper td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--muted);
+        margin-right: 1rem;
+      }
+
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .toolbar .note {
+        margin-left: 0;
+      }
+
+      .section-title {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media print {
+      .page-header,
+      .top-nav,
+      .toolbar,
+      .overlay,
+      button,
+      select {
+        display: none !important;
+      }
+
+      main {
+        padding: 0;
+      }
+
+      .card,
+      .section-header {
+        box-shadow: none;
+        border: 1px solid #d5d8e9;
+        page-break-inside: avoid;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <div class="logo-full" aria-label="Work Wise ADHD logo">
+      <img src="logo copy.jpg" alt="Work Wise ADHD logo" class="logo-image">
+      <div class="logo-type">
+        <p>Work Wise ADHD</p>
+        <h1>Focus Forward Workbook</h1>
+        <p class="header-text">Focus Forward: an interactive ADHD workbook by Mags Wilder. Use these guided sections to plan mornings, organise energy, and celebrate your wins: everything stays on this device.</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-outline" id="start-plan" type="button" aria-label="Scroll to the first section">Start Your Focus Plan</button>
+    </div>
+  </header>
+
+  <nav class="top-nav" aria-label="Workbook sections">
+    <div class="top-nav-links">
+    <a href="#section-1">Section 1 · Understand Your ADHD Journey</a>
+    <a href="#section-2">Section 2 · Navigate Energy & Burnout</a>
+    <a href="#section-3">Section 3 · Design Your Day</a>
+    <a href="#section-4">Section 4 · Time Blocking</a>
+    <a href="#section-5">Section 5 · Build Sustainable Habits</a>
+    <a href="#section-6">Section 6 · Motivation & Reflection</a>
+    </div>
+    <div class="nav-progress" aria-live="polite">
+      <span class="nav-progress-text" id="nav-progress-text">0 of 6 sections completed</span>
+      <div class="nav-progress-bar">
+        <span class="nav-progress-fill" id="nav-progress-fill"></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="toolbar" role="region" aria-label="Workbook controls">
+    <button class="btn" id="save-progress" type="button" aria-haspopup="dialog">Save Progress</button>
+    <label class="sr-only" for="save-format">Choose save format</label>
+    <select id="save-format" aria-label="Choose save format">
+      <option value="json">Structured file (JSON)</option>
+      <option value="txt">Readable text (.txt)</option>
+    </select>
+    <span class="format-hint" aria-live="polite">Tip: Choose the structured option if you plan to reopen this file later, or the readable text if you just want a copy you can share.</span>
+    <button class="btn-muted" id="print-export" type="button" aria-label="Print or export to PDF">Print / Export PDF</button>
+    <button class="btn-outline" id="theme-toggle" type="button" aria-pressed="false">Dark Mode</button>
+    <button class="btn-outline btn-small" id="tutorial-launch-secondary" type="button">Tutorial</button>
+    <button class="btn-outline btn-small" id="summary-view" type="button" aria-haspopup="dialog">Download Summary</button>
+    <label class="autosave-toggle" for="autosave-toggle">
+      <input type="checkbox" id="autosave-toggle" checked>
+      <span>Autosave to this browser</span>
+    </label>
+    <span class="note">Entries stay on this device. Wins: All saved locally.</span>
+  </div>
+
+  <main role="main" id="workbook-main">
+    <section id="section-1" class="workbook-section" aria-labelledby="section-1-heading" data-section-title="Understand Your ADHD Journey">
+      <div class="section-header" data-section="1">
+        <div class="section-title">
+          <div class="section-symbol" aria-hidden="true"></div>
+          <div>
+            <p class="eyebrow">Section 1</p>
+            <h2 id="section-1-heading">Understand Your ADHD Journey</h2>
+          </div>
+        </div>
+        <div class="section-progress" role="status" aria-live="polite">
+          <span class="section-progress__label">Section 1 of 6</span>
+          <div class="section-progress__bar"><span style="width:16.67%"></span></div>
+        </div>
+        <p>Define what focus looks like for you, set intentions, and capture the strengths, challenges, triggers, and boosters that shape your attention.</p>
+      </div>
+
+      <article id="define-focus" class="card">
+        <h3>Define Your Focus</h3>
+        <p>Focus does not look the same for every ADHD brain. Capture what it feels like on a good day so you can return to that personal definition whenever you need to recalibrate.</p>
+        <label class="field-label" for="focus-definition">My definition of focus</label>
+        <textarea id="focus-definition" class="auto"></textarea>
+      </article>
+
+      <article id="set-intentions" class="card">
+        <h3>Setting Your Intentions</h3>
+        <p>Intentions act as a compass when your attention feels scattered. Use these prompts to anchor your values, long-term aims, and immediate moves.</p>
+        <div class="grid-two">
+          <div>
+            <label class="field-label" for="intentions-values">What values guide my decisions?</label>
+            <textarea id="intentions-values" class="auto"></textarea>
+          </div>
+          <div>
+            <label class="field-label" for="intentions-goals">Long-term goals I want to move towards</label>
+            <textarea id="intentions-goals" class="auto"></textarea>
+          </div>
+        </div>
+        <label class="field-label" for="intentions-actions">Small actions I will take this week</label>
+        <textarea id="intentions-actions" class="auto"></textarea>
+      </article>
+
+      <article id="weekly-planner" class="card">
+        <h3>Weekly Focus Planner</h3>
+        <p>Give each week a compass: clarify priorities, start/finish plans, and space to reflect. Add as many weeks as you need.</p>
+        <div id="weekly-planner-container" class="card-grid"></div>
+        <div class="action-row">
+          <button class="btn-outline btn-small add-row" data-action="clone" data-template="week-plan-template" data-container="weekly-planner-container">Add Another Week</button>
+          <span class="muted-note">Tip: duplicate completed weeks to compare progress.</span>
+        </div>
+      </article>
+
+      <article id="strengths-challenges" class="card">
+        <h3>ADHD Strengths & Challenges Self-Assessment</h3>
+        <p>Balance the narrative by capturing both your superpowers and the areas that need support.</p>
+        <div class="grid-two">
+          <div>
+            <label class="field-label" for="strengths-notes">My strengths</label>
+            <textarea id="strengths-notes" class="auto"></textarea>
+          </div>
+          <div>
+            <label class="field-label" for="challenges-notes">My challenges</label>
+            <textarea id="challenges-notes" class="auto"></textarea>
+          </div>
+        </div>
+      </article>
+
+      <article id="triggers-boosters" class="card">
+        <h3>Personal Focus Triggers & Boosters</h3>
+        <p>Notice the environments, tools, and habits that either amplify or drain your attention.</p>
+        <div class="grid-two">
+          <div>
+            <label class="field-label" for="boosters-notes">Boosters (helps me focus)</label>
+            <textarea id="boosters-notes" class="auto"></textarea>
+          </div>
+          <div>
+            <label class="field-label" for="triggers-notes">Triggers (pulls me off track)</label>
+            <textarea id="triggers-notes" class="auto"></textarea>
+          </div>
+        </div>
+      </article>
+
+      <div class="section-footer">
+        Work Wise ADHD · Keep returning to your own definition of focus as your season changes.
+      </div>
+    </section>
+    <p class="affirmation" aria-live="polite">You are building focus, not perfection.</p>
+
+    <section id="section-2" class="workbook-section" aria-labelledby="section-2-heading" data-section-title="Navigate Energy & Burnout">
+      <div class="section-header" data-section="2">
+        <div class="section-title">
+          <div class="section-symbol" aria-hidden="true"></div>
+          <div>
+            <p class="eyebrow">Section 2</p>
+            <h2 id="section-2-heading">Navigate Energy & Burnout</h2>
+          </div>
+        </div>
+        <div class="section-progress" role="status" aria-live="polite">
+          <span class="section-progress__label">Section 2 of 6</span>
+          <div class="section-progress__bar"><span style="width:33.34%"></span></div>
+        </div>
+        <p>Spot early warning signs, log rhythms, and build a recovery toolkit so you can intervene with compassion before exhaustion sets in.</p>
+      </div>
+
+      <article id="burnout-checklist" class="card">
+        <h3>Burnout Signs & Prevention Checklist</h3>
+        <p>Tick anything that has shown up in the past month. Your personalised action list updates as you go.</p>
+        <div class="checklist" data-checklist>
+          <label><input type="checkbox" value="Physical exhaustion">I often feel physically exhausted, even after resting.</label>
+          <label><input type="checkbox" value="Foggy thinking">My concentration and memory have become less reliable.</label>
+          <label><input type="checkbox" value="Emotional drain">I feel irritable, short-tempered, or emotionally drained.</label>
+          <label><input type="checkbox" value="Everyday overwhelm">Everyday tasks feel overwhelming or pointless.</label>
+          <label><input type="checkbox" value="Social withdrawal">I withdraw from social activities more than usual.</label>
+          <label><input type="checkbox" value="Sleep disruption">My sleep has become irregular or unrefreshing.</label>
+          <label><input type="checkbox" value="Spacing out">I catch myself day-dreaming or staring into space frequently.</label>
+        </div>
+        <p class="muted-note">You have selected <span id="burnout-count">0</span> signs. For each one, capture a prevention idea.</p>
+        <label class="field-label" for="burnout-actions">Actions to support my wellbeing</label>
+        <textarea id="burnout-actions" class="auto"></textarea>
+      </article>
+
+      <article id="energy-log" class="card">
+        <h3>Personal Energy & Focus Log</h3>
+        <p>Track how energy, focus, and daily habits weave together. Add rows for each check-in.</p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Time of day</th>
+                <th>Energy (1–5)</th>
+                <th>Focus (1–5)</th>
+                <th>Notes (meals, sleep, mood)</th>
+              </tr>
+            </thead>
+            <tbody id="energy-log-body">
+            </tbody>
+          </table>
+        </div>
+        <button class="btn-outline btn-small add-row" data-action="clone" data-template="energy-row-template" data-container="energy-log-body">Add Entry</button>
+      </article>
+
+      <article id="mood-tracker" class="card">
+        <h3>Energy & Mood Tracker (Daily Log)</h3>
+        <p>Layer extra context like sleep quality or stress level to spot patterns faster.</p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Time of day</th>
+                <th>Energy</th>
+                <th>Mood</th>
+                <th>Sleep quality</th>
+                <th>Stress</th>
+                <th>Notes (meals, exercise, triggers, wins)</th>
+              </tr>
+            </thead>
+            <tbody id="mood-log-body"></tbody>
+          </table>
+        </div>
+        <button class="btn-outline btn-small add-row" data-action="clone" data-template="mood-row-template" data-container="mood-log-body">Add Log</button>
+      </article>
+
+      <article id="burnout-triggers" class="card">
+        <h3>Understanding Burnout Triggers</h3>
+        <p>Reflect on the situations, workloads, or environments that repeatedly leave you drained.</p>
+        <textarea class="auto"></textarea>
+      </article>
+
+      <article id="energy-strategies" class="card">
+        <h3>Strategies for Energy Management</h3>
+        <p>Choose practical moves you will experiment with immediately.</p>
+        <div class="grid-two">
+          <div>
+            <label class="field-label">Strategy #1</label>
+            <textarea class="auto"></textarea>
+          </div>
+          <div>
+            <label class="field-label">Strategy #2</label>
+            <textarea class="auto"></textarea>
+          </div>
+        </div>
+        <label class="field-label">Extra ideas (use all 10 slots if helpful)</label>
+        <textarea class="auto"></textarea>
+      </article>
+
+      <article id="recovery-toolkit" class="card">
+        <h3>Burnout Recovery Toolkit</h3>
+        <p>Create an agreement with your future self: spot signals early and respond with care.</p>
+        <div class="grid-two">
+          <div>
+            <label class="field-label">My early warning signs</label>
+            <textarea class="auto"></textarea>
+          </div>
+          <div>
+            <label class="field-label">Five things that recharge me</label>
+            <textarea class="auto"></textarea>
+          </div>
+        </div>
+        <label class="field-label">My recovery plan (When I feel drained, I will…)</label>
+        <textarea class="auto"></textarea>
+      </article>
+
+      <div class="section-footer">
+        Work Wise ADHD · Protect the energy you have so you can enjoy the work that matters most.
+      </div>
+    </section>
+    <p class="affirmation" aria-live="polite">Rest is productive; you deserve to recharge.</p>
+
+    <section id="section-3" class="workbook-section" aria-labelledby="section-3-heading" data-section-title="Design Your Day">
+      <div class="section-header" data-section="3">
+        <div class="section-title">
+          <div class="section-symbol" aria-hidden="true"></div>
+          <div>
+            <p class="eyebrow">Section 3</p>
+            <h2 id="section-3-heading">Design Your Day</h2>
+          </div>
+        </div>
+        <div class="section-progress" role="status" aria-live="polite">
+          <span class="section-progress__label">Section 3 of 6</span>
+          <div class="section-progress__bar"><span style="width:50%"></span></div>
+        </div>
+        <p>Audit your sensory inputs, shape your workspace, and turn scattered tasks into structured plans.</p>
+      </div>
+
+      <article id="sensory-audit" class="card">
+        <h3>Sensory Environment Audit</h3>
+        <p>Rate how supportive each element is, then note tweaks that would help your brain settle.</p>
+        <div class="table-wrapper">
+          <table class="table-editable">
+            <thead>
+              <tr>
+                <th>Aspect</th>
+                <th>Rating (1 = distracting, 5 = supportive)</th>
+                <th>Notes / Improvements</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Lighting (natural / lamps)</td>
+                <td contenteditable="true" data-label="Rating (1–5)"></td>
+                <td contenteditable="true" data-label="Notes / Improvements"></td>
+              </tr>
+              <tr>
+                <td>Noise (background / fans)</td>
+                <td contenteditable="true" data-label="Rating (1–5)"></td>
+                <td contenteditable="true" data-label="Notes / Improvements"></td>
+              </tr>
+              <tr>
+                <td>Clutter</td>
+                <td contenteditable="true" data-label="Rating (1–5)"></td>
+                <td contenteditable="true" data-label="Notes / Improvements"></td>
+              </tr>
+              <tr>
+                <td>Temperature & comfort</td>
+                <td contenteditable="true" data-label="Rating (1–5)"></td>
+                <td contenteditable="true" data-label="Notes / Improvements"></td>
+              </tr>
+              <tr>
+                <td>Smells & air quality</td>
+                <td contenteditable="true" data-label="Rating (1–5)"></td>
+                <td contenteditable="true" data-label="Notes / Improvements"></td>
+              </tr>
+              <tr>
+                <td>Digital notifications</td>
+                <td contenteditable="true" data-label="Rating (1–5)"></td>
+                <td contenteditable="true" data-label="Notes / Improvements"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <label class="field-label">Changes I will implement first</label>
+        <textarea class="auto"></textarea>
+      </article>
+
+      <article id="workspace-plan" class="card">
+        <h3>Workspace Organisation & Decluttering Plan</h3>
+        <p>Declutter in micro-steps. Map each mini project and log the outcome.</p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Area to tackle</th>
+                <th>Outcome / next steps</th>
+              </tr>
+            </thead>
+            <tbody id="declutter-body"></tbody>
+          </table>
+        </div>
+        <button class="btn-outline btn-small add-row" data-action="clone" data-template="declutter-row-template" data-container="declutter-body">Add Area</button>
+        <div class="grid-two">
+          <div>
+            <label class="field-label">This week’s wins</label>
+            <textarea class="auto"></textarea>
+          </div>
+          <div>
+            <label class="field-label">What contributed to these wins?</label>
+            <textarea class="auto"></textarea>
+          </div>
+        </div>
+      </article>
+
+      <article id="distraction-free-zone" class="card">
+        <h3>Creating Your Distraction-Free Zone</h3>
+        <p>Design the physical or virtual space that signals “focus time” to your brain.</p>
+        <label class="field-label">My distraction-free zone will be…</label>
+        <textarea class="auto"></textarea>
+        <label class="field-label">I will minimise interruptions by…</label>
+        <textarea class="auto"></textarea>
+      </article>
+
+      <article id="environment-tools" class="card">
+        <h3>Designing Your Environment for Focus</h3>
+        <p>Audit the tools and supports that either remove friction or add it.</p>
+        <div class="grid-two">
+          <div>
+            <label class="field-label">Tools/resources to ADD</label>
+            <textarea class="auto"></textarea>
+          </div>
+          <div>
+            <label class="field-label">Tools/resources to REMOVE or replace</label>
+            <textarea class="auto"></textarea>
+          </div>
+        </div>
+      </article>
+
+      <article id="task-brain-dump" class="card">
+        <h3>Task Brain Dump & Prioritisation Matrix</h3>
+        <p>Capture every task, then categorise using the Eisenhower-style matrix.</p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Task description</th>
+                <th>Category</th>
+                <th>Next action</th>
+              </tr>
+            </thead>
+            <tbody id="task-matrix-body"></tbody>
+          </table>
+        </div>
+        <button class="btn-outline btn-small add-row" data-action="clone" data-template="task-row-template" data-container="task-matrix-body">Add Task</button>
+        <p class="muted-note">Categories: 1) Urgent & Important, 2) Important but not urgent, 3) Urgent but not important, 4) Neither.</p>
+      </article>
+
+      <article id="procrastination-rescue" class="card">
+        <h3>Procrastination Rescue Sheet</h3>
+        <p>Identify why a task feels stuck, shrink it into micro-steps, and commit to the first tiny action.</p>
+        <div id="procrastination-container" class="card-grid"></div>
+        <button class="btn-outline btn-small add-row" data-action="clone" data-template="procrastination-template" data-container="procrastination-container">Add Another Task</button>
+      </article>
+
+      <div class="section-footer">
+        Work Wise ADHD · Shape environments that support your strengths instead of draining them.
+      </div>
+    </section>
+    <p class="affirmation" aria-live="polite">Small tweaks to your space can unlock steady momentum.</p>
+
+    <section id="section-4" class="workbook-section" aria-labelledby="section-4-heading" data-section-title="Personalised Time Blocking">
+      <div class="section-header" data-section="4">
+        <div class="section-title">
+          <div class="section-symbol" aria-hidden="true"></div>
+          <div>
+            <p class="eyebrow">Section 4</p>
+            <h2 id="section-4-heading">Personalised Time Blocking</h2>
+          </div>
+        </div>
+        <div class="section-progress" role="status" aria-live="polite">
+          <span class="section-progress__label">Section 4 of 6</span>
+          <div class="section-progress__bar"><span style="width:66.67%"></span></div>
+        </div>
+        <p>Give your day structure without rigidity: map time blocks, practise Pomodoros, and capture go-to strategies.</p>
+      </div>
+
+      <article id="time-blocking" class="card">
+        <h3>Time-Blocking Template</h3>
+        <p>Plot your day hour-by-hour. Adjust slots freely so rest, admin, and deep work all have space.</p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Task / focus area</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="timeblock-body"></tbody>
+          </table>
+        </div>
+        <button class="btn-outline btn-small add-row" data-action="clone" data-template="timeblock-row-template" data-container="timeblock-body">Add Time Block</button>
+      </article>
+
+      <article id="pomodoro" class="card">
+        <h3>Pomodoro Practice Pages</h3>
+        <p>Log focused 25-minute bursts and how you intentionally used the breaks.</p>
+        <label class="field-label">Date</label>
+        <input type="date">
+        <label class="field-label">Goal for this session</label>
+        <textarea class="auto"></textarea>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Task focus</th>
+                <th>Complete? (✔/✘)</th>
+              </tr>
+            </thead>
+            <tbody id="pomodoro-body"></tbody>
+          </table>
+        </div>
+        <button class="btn-outline btn-small add-row" data-action="clone" data-template="pomodoro-row-template" data-container="pomodoro-body">Add Cycle</button>
+        <label class="field-label">Notes / observations</label>
+        <textarea class="auto"></textarea>
+      </article>
+
+      <article id="time-management" class="card">
+        <h3>Time Management Essentials</h3>
+        <p>Capture two reliable strategies you can return to when life feels chaotic.</p>
+        <div class="grid-two">
+          <div>
+            <label class="field-label">Strategy #1</label>
+            <textarea class="auto"></textarea>
+          </div>
+          <div>
+            <label class="field-label">Strategy #2</label>
+            <textarea class="auto"></textarea>
+          </div>
+        </div>
+      </article>
+
+      <div class="section-footer">
+        Work Wise ADHD · Structure your day with compassion—rest and focus both deserve a slot.
+      </div>
+    </section>
+    <p class="affirmation" aria-live="polite">Gentle structure helps your ideas land.</p>
+
+    <section id="section-5" class="workbook-section" aria-labelledby="section-5-heading" data-section-title="Build Sustainable Habits">
+      <div class="section-header" data-section="5">
+        <div class="section-title">
+          <div class="section-symbol" aria-hidden="true"></div>
+          <div>
+            <p class="eyebrow">Section 5</p>
+            <h2 id="section-5-heading">Build Sustainable Habits</h2>
+          </div>
+        </div>
+        <div class="section-progress" role="status" aria-live="polite">
+          <span class="section-progress__label">Section 5 of 6</span>
+          <div class="section-progress__bar"><span style="width:83.34%"></span></div>
+        </div>
+        <p>Audit your digital tools, script AI prompts, anchor routines, track habits, and turn big goals into tangible steps.</p>
+      </div>
+
+      <article id="tech-audit" class="card">
+        <h3>Harnessing Technology & Routine</h3>
+        <p>List the digital tools you rely on, rate their helpfulness, and decide whether to keep, reduce, or replace.</p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Tool / app</th>
+                <th>Rating (1–5)</th>
+                <th>Keep / reduce / replace?</th>
+              </tr>
+            </thead>
+            <tbody id="tool-body"></tbody>
+          </table>
+        </div>
+        <button class="btn-outline btn-small add-row" data-action="clone" data-template="tool-row-template" data-container="tool-body">Add Tool</button>
+      </article>
+
+      <article id="ai-prompts" class="card">
+        <h3>AI Prompts for Productivity & Planning</h3>
+        <p>Brainstorm three prompts you will try with your preferred assistant.</p>
+        <div class="grid-two">
+          <div>
+            <label class="field-label">Prompt 1</label>
+            <textarea class="auto"></textarea>
+          </div>
+          <div>
+            <label class="field-label">Prompt 2</label>
+            <textarea class="auto"></textarea>
+          </div>
+          <div>
+            <label class="field-label">Prompt 3</label>
+            <textarea class="auto"></textarea>
+          </div>
+        </div>
+      </article>
+
+      <article id="routine-builder" class="card">
+        <h3>Morning & Evening Routine Builder</h3>
+        <p>Design bookends for your day that reduce decision fatigue.</p>
+        <div class="grid-two">
+          <div>
+            <label class="field-label">My morning routine</label>
+            <textarea id="morning-list" class="auto" aria-label="Morning routine steps"></textarea>
+          </div>
+          <div>
+            <label class="field-label">My evening routine</label>
+            <textarea id="evening-list" class="auto" aria-label="Evening routine steps"></textarea>
+          </div>
+        </div>
+        <p class="muted-note">Tip: keep routines flexible—edit steps directly in each list.</p>
+      </article>
+
+      <article id="habit-trackers" class="card">
+        <h3>ADHD-Friendly Habit Trackers</h3>
+        <p>Track any habit across four weeks. Add as many trackers as you need.</p>
+        <div id="habit-container" class="card-grid"></div>
+        <button class="btn-outline btn-small add-row" data-action="clone" data-template="habit-template" data-container="habit-container">Add Habit Tracker</button>
+      </article>
+
+      <article id="goal-builder" class="card">
+        <h3>ADHD Goal Builder Worksheet</h3>
+        <p>Bridge big dreams to grounded action by linking meaning, micro-steps, support, and celebration.</p>
+        <div id="goal-container" class="card-grid"></div>
+        <button class="btn-outline btn-small add-row" data-action="clone" data-template="goal-template" data-container="goal-container">Add Goal Card</button>
+      </article>
+
+      <div class="section-footer">
+        Work Wise ADHD · Let your routines be flexible scaffolding that grows with you.
+      </div>
+    </section>
+    <p class="affirmation" aria-live="polite">Consistency can be kind and forgiving.</p>
+
+    <section id="section-6" class="workbook-section" aria-labelledby="section-6-heading" data-section-title="Motivation & Reflection">
+      <div class="section-header" data-section="6">
+        <div class="section-title">
+          <div class="section-symbol" aria-hidden="true"></div>
+          <div>
+            <p class="eyebrow">Section 6</p>
+            <h2 id="section-6-heading">Motivation & Reflection</h2>
+          </div>
+        </div>
+        <div class="section-progress" role="status" aria-live="polite">
+          <span class="section-progress__label">Section 6 of 6</span>
+          <div class="section-progress__bar"><span style="width:100%"></span></div>
+        </div>
+        <p>Layer gentle motivation: plan micro-habits, celebrate wins, quiet perfectionism, and chart your next steps.</p>
+      </div>
+
+      <article id="habit-stacking" class="card">
+        <h3>Habit Stacking & Micro-Habit Planner</h3>
+        <p>Attach one new habit to routines you already do without thinking.</p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>After I…</th>
+                <th>I will…</th>
+              </tr>
+            </thead>
+            <tbody id="habit-stack-body"></tbody>
+          </table>
+        </div>
+        <button class="btn-outline btn-small add-row" data-action="clone" data-template="stack-row-template" data-container="habit-stack-body">Add Stack</button>
+        <div class="grid-two">
+          <div>
+            <label class="field-label">Which stack feels easiest to start with?</label>
+            <textarea class="auto"></textarea>
+          </div>
+          <div>
+            <label class="field-label">How will I remind myself?</label>
+            <textarea class="auto"></textarea>
+          </div>
+        </div>
+      </article>
+
+      <article id="strengths-tracker" class="card">
+        <h3>Strengths & Superpowers Tracker</h3>
+        <p>Record the moments when ADHD strengths shone so you can build confidence on evidence.</p>
+        <div id="strengths-container" class="card-grid"></div>
+        <button class="btn-outline btn-small add-row" data-action="clone" data-template="strengths-template" data-container="strengths-container">Add Strengths Snapshot</button>
+      </article>
+
+      <article id="wins-progress" class="card">
+        <h3>Celebrating Wins & Progress Log</h3>
+        <p>Check in weekly (or whenever you like) to reinforce what worked and why.</p>
+        <div id="wins-container" class="card-grid"></div>
+        <button class="btn-outline btn-small add-row" data-action="clone" data-template="wins-template" data-container="wins-container">Add Weekly Log</button>
+      </article>
+
+      <article id="wins-weekly" class="card">
+        <h3>Celebrating Wins Log (Weekly Deep Dive)</h3>
+        <p>Use this richer reflection when you want space to note support, rewards, and affirmations.</p>
+        <div id="wins-weekly-container" class="card-grid"></div>
+        <button class="btn-outline btn-small add-row" data-action="clone" data-template="wins-weekly-template" data-container="wins-weekly-container">Add Detailed Log</button>
+      </article>
+
+      <article id="perfectionism" class="card">
+        <h3>Overcoming Perfectionism & Inner Critic</h3>
+        <p>Meet perfectionism with compassion. Reframe expectations, offer kind self-talk, and refocus on doable steps.</p>
+        <label class="field-label">What unrealistic expectations am I placing on myself?</label>
+        <textarea class="auto"></textarea>
+        <label class="field-label">What would I say to a friend in the same situation?</label>
+        <textarea class="auto"></textarea>
+        <label class="field-label">What small step can I take instead of aiming for perfection?</label>
+        <textarea class="auto"></textarea>
+      </article>
+
+      <article id="reflection-next-steps" class="card">
+        <h3>Reflection & Next Steps Action Plan</h3>
+        <p>Pause monthly (or at the end of this workbook) to turn insights into the next tiny moves.</p>
+        <label class="field-label">What have I learnt about myself this month?</label>
+        <textarea class="auto"></textarea>
+        <label class="field-label">Which strategies were most helpful?</label>
+        <textarea class="auto"></textarea>
+        <label class="field-label">Next steps (actions I will continue or try next)</label>
+        <textarea class="auto"></textarea>
+      </article>
+
+      <article id="final-thoughts" class="card">
+        <h3>Final Thoughts & Further Resources</h3>
+        <p>Progress with ADHD is built on persistence, curiosity, and kindness toward yourself. Come back to these exercises whenever your context shifts.</p>
+        <ul>
+          <li><strong>Companion book:</strong> <em>ADHD Strategies for Success</em> — deeper guidance and lived examples.</li>
+          <li><strong>Website:</strong> <a href="https://www.workwise-adhd.com">workwise-adhd.com</a> — free tools and downloads.</li>
+          <li><strong>Apps to explore:</strong> Focusmate (body-doubling), Forest (focus timer), Notion/Todoist (planning).</li>
+          <li><strong>Recommended reading:</strong> <em>Driven to Distraction</em>, <em>Delivered from Distraction</em> (Edward M. Hallowell & John J. Ratey), <em>Atomic Habits</em> (James Clear).</li>
+        </ul>
+        <p class="muted-note">Remember: learning to focus with ADHD is not about perfection, it’s about progress. Every experiment counts.</p>
+      </article>
+
+      <div class="section-footer">
+        Work Wise ADHD · Celebrate steady progress and return whenever you need a reset.
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div id="tutorial-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
+    <div class="overlay-card">
+      <p class="eyebrow">Quick tour</p>
+      <h2 id="tutorial-title">Click here to start your focus plan</h2>
+      <p>Here’s how to make this workbook work for you:</p>
+      <ol>
+        <li>Skim the section buttons to jump straight to what you need.</li>
+        <li>Type directly into any card—everything stays local to your device.</li>
+        <li>Use Save or Print anytime to capture a snapshot of your progress.</li>
+      </ol>
+      <div class="overlay-actions">
+        <button class="btn" type="button" data-action="close-overlay">Let’s Get Started</button>
+        <button class="btn-outline" type="button" data-action="dismiss-overlay">Maybe Later</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="save-confirm-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="save-confirm-title">
+    <div class="overlay-card">
+      <h2 id="save-confirm-title">Ready to save your progress?</h2>
+      <p>This downloads a snapshot in the format you selected. Keep it somewhere safe if you plan to continue later.</p>
+      <div class="overlay-actions">
+        <button class="btn" type="button" id="confirm-save">Download Snapshot</button>
+        <button class="btn-outline" type="button" data-overlay-dismiss="save">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="summary-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="summary-title">
+    <div class="overlay-card">
+      <h2 id="summary-title">Summary view</h2>
+      <p>This read-only summary compiles your entries for coaching sessions or a quick download. Save it as text or print to PDF for your records.</p>
+      <div id="summary-content" class="summary-content"></div>
+      <div class="overlay-actions">
+        <button class="btn" type="button" id="summary-download">Download as TXT</button>
+        <button class="btn-outline" type="button" data-overlay-dismiss="summary">Close Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>Save your work:</strong> Use your browser’s print dialogue to export this page as a PDF whenever you want a snapshot. Inputs stay local to this device.</p>
+    <p>Workbook adapted from Workbook2 manuscript — designed for interactive use by Work Wise ADHD.</p>
+    <p>© Work Wise ADHD | <a href="https://www.workwise-adhd.com">www.workwise-adhd.com</a> · Version 1.2 — November 2025</p>
+  </footer>
+
+  <!-- Templates -->
+  <template id="week-plan-template">
+    <div class="nested-card">
+      <div class="field-label">Week of</div>
+      <input type="date">
+      <label class="field-label">My Top 3 Priorities</label>
+      <textarea class="auto"></textarea>
+      <label class="field-label">Tasks I will start</label>
+      <textarea class="auto"></textarea>
+      <label class="field-label">Tasks I will finish</label>
+      <textarea class="auto"></textarea>
+      <label class="field-label">Tasks I will delegate / drop</label>
+      <textarea class="auto"></textarea>
+      <label class="field-label">End of week reflection · What worked well?</label>
+      <textarea class="auto"></textarea>
+    </div>
+  </template>
+
+  <template id="energy-row-template">
+    <tr>
+      <td contenteditable="true" data-label="Date"></td>
+      <td contenteditable="true" data-label="Time of day"></td>
+      <td contenteditable="true" data-label="Energy (1–5)"></td>
+      <td contenteditable="true" data-label="Focus (1–5)"></td>
+      <td contenteditable="true" data-label="Notes"></td>
+    </tr>
+  </template>
+
+  <template id="mood-row-template">
+    <tr>
+      <td contenteditable="true" data-label="Date"></td>
+      <td data-label="Time of day">
+        <select>
+          <option value="Morning">Morning</option>
+          <option value="Afternoon">Afternoon</option>
+          <option value="Evening">Evening</option>
+        </select>
+      </td>
+      <td data-label="Energy (1–5)"><input type="number" min="1" max="5"></td>
+      <td data-label="Mood (1–5)"><input type="number" min="1" max="5"></td>
+      <td data-label="Sleep quality (1–5)"><input type="number" min="1" max="5"></td>
+      <td data-label="Stress (1–5)"><input type="number" min="1" max="5"></td>
+      <td contenteditable="true" data-label="Notes"></td>
+    </tr>
+  </template>
+
+  <template id="declutter-row-template">
+    <tr>
+      <td data-label="Date"><input type="date"></td>
+      <td contenteditable="true" data-label="Area to tackle"></td>
+      <td contenteditable="true" data-label="Outcome / next steps"></td>
+    </tr>
+  </template>
+
+  <template id="task-row-template">
+    <tr>
+      <td contenteditable="true" data-label="Task description"></td>
+      <td data-label="Category">
+        <select>
+          <option>1 · Urgent & Important</option>
+          <option>2 · Important but Not Urgent</option>
+          <option>3 · Urgent but Not Important</option>
+          <option>4 · Neither</option>
+        </select>
+      </td>
+      <td data-label="Next action">
+        <select>
+          <option>Do</option>
+          <option>Schedule</option>
+          <option>Delegate</option>
+          <option>Drop</option>
+        </select>
+      </td>
+    </tr>
+  </template>
+
+  <template id="procrastination-template">
+    <div class="mini-card">
+      <label class="field-label">Task I’m avoiding</label>
+      <input type="text">
+      <label class="field-label">Why am I avoiding it?</label>
+      <div class="checklist">
+        <label><input type="checkbox">Too big</label>
+        <label><input type="checkbox">Boring</label>
+        <label><input type="checkbox">Fear of mistakes</label>
+        <label><input type="checkbox">Unclear where to start</label>
+        <label><input type="checkbox">Other</label>
+      </div>
+      <label class="field-label">Breaking it down — three mini-steps</label>
+      <textarea class="auto"></textarea>
+      <label class="field-label">First tiny action I’ll take now</label>
+      <textarea class="auto"></textarea>
+    </div>
+  </template>
+
+  <template id="timeblock-row-template">
+    <tr>
+      <td contenteditable="true" data-label="Time"></td>
+      <td contenteditable="true" data-label="Task / focus area"></td>
+      <td contenteditable="true" data-label="Notes"></td>
+    </tr>
+  </template>
+
+  <template id="pomodoro-row-template">
+    <tr>
+      <td contenteditable="true" data-label="Cycle #"></td>
+      <td data-label="Start time"><input type="time"></td>
+      <td data-label="End time"><input type="time"></td>
+      <td contenteditable="true" data-label="Task focus"></td>
+      <td data-label="Complete?">
+        <select>
+          <option>✔</option>
+          <option>✘</option>
+        </select>
+      </td>
+    </tr>
+  </template>
+
+  <template id="tool-row-template">
+    <tr>
+      <td contenteditable="true" data-label="Tool / app"></td>
+      <td data-label="Rating (1–5)"><input type="number" min="1" max="5"></td>
+      <td data-label="Keep / reduce / replace">
+        <select>
+          <option>Keep</option>
+          <option>Reduce</option>
+          <option>Replace</option>
+        </select>
+      </td>
+    </tr>
+  </template>
+
+  <template id="habit-template">
+    <div class="mini-card">
+      <label class="field-label">Habit name</label>
+      <input type="text">
+      <div class="table-wrapper">
+        <table class="habit-grid">
+          <thead>
+            <tr>
+              <th>Week</th>
+              <th>Mon</th>
+              <th>Tue</th>
+              <th>Wed</th>
+              <th>Thu</th>
+              <th>Fri</th>
+              <th>Sat</th>
+              <th>Sun</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Week 1</th>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+            </tr>
+            <tr>
+              <th>Week 2</th>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+            </tr>
+            <tr>
+              <th>Week 3</th>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+            </tr>
+            <tr>
+              <th>Week 4</th>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+              <td><input type="checkbox"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </template>
+
+  <template id="goal-template">
+    <div class="mini-card">
+      <label class="field-label">My big goal</label>
+      <textarea class="auto"></textarea>
+      <label class="field-label">Why this matters to me</label>
+      <textarea class="auto"></textarea>
+      <label class="field-label">First small step I can take</label>
+      <textarea class="auto"></textarea>
+      <label class="field-label">Support or tools I will need</label>
+      <textarea class="auto"></textarea>
+      <label class="field-label">Timeline (realistic)</label>
+      <input type="text">
+      <label class="field-label">How I’ll celebrate completion</label>
+      <textarea class="auto"></textarea>
+    </div>
+  </template>
+
+  <template id="stack-row-template">
+    <tr>
+      <td contenteditable="true" data-label="After I…"></td>
+      <td contenteditable="true" data-label="I will…"></td>
+    </tr>
+  </template>
+
+  <template id="strengths-template">
+    <div class="mini-card">
+      <label class="field-label">When my creativity helped me…</label>
+      <textarea class="auto"></textarea>
+      <label class="field-label">When my curiosity led to something new…</label>
+      <textarea class="auto"></textarea>
+      <label class="field-label">When my energy made a difference…</label>
+      <textarea class="auto"></textarea>
+      <label class="field-label">Strengths I noticed this month</label>
+      <textarea class="auto"></textarea>
+    </div>
+  </template>
+
+  <template id="wins-template">
+    <div class="mini-card">
+      <label class="field-label">Week of</label>
+      <input type="date">
+      <label class="field-label">My wins this week</label>
+      <textarea class="auto"></textarea>
+      <label class="field-label">What contributed to these wins?</label>
+      <textarea class="auto"></textarea>
+    </div>
+  </template>
+
+  <template id="wins-weekly-template">
+    <div class="mini-card">
+      <label class="field-label">Week of</label>
+      <input type="date">
+      <label class="field-label">My wins this week</label>
+      <textarea class="auto"></textarea>
+      <label class="field-label">What or who helped me succeed?</label>
+      <textarea class="auto"></textarea>
+      <label class="field-label">How will I reward myself?</label>
+      <textarea class="auto"></textarea>
+      <label class="field-label">On tough days, I can remind myself…</label>
+      <textarea class="auto"></textarea>
+    </div>
+  </template>
+
+  <script>
+    const SNAPSHOT_KEY = "wwadhd-workbook-snapshot";
+    const THEME_KEY = "wwadhd-theme";
+    const TUTORIAL_KEY = "wwadhd-tutorial";
+    const AUTOSAVE_PREF_KEY = "wwadhd-autosave-pref";
+    const SECTION_COUNT = 6;
+    const AUTOSAVE_INTERVAL = 120000;
+    const bodyEl = document.body;
+    const focusableSelector = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+    let autosaveEnabled = true;
+    let persistTimer;
+    let autosaveTimer;
+    let sectionElements = [];
+    let navLinks = [];
+    let navProgressText;
+    let navProgressFill;
+    let toastEl;
+    let tutorialOverlay;
+    let saveOverlay;
+    let summaryOverlay;
+    let summaryContent;
+    const sectionStates = new Map();
+
+    const autosize = (el) => {
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = `${el.scrollHeight}px`;
+    };
+
+    const enhanceTextareas = (scope = document) => {
+      scope.querySelectorAll("textarea.auto").forEach((textarea) => {
+        if (textarea.dataset.autosizeBound === "true") return;
+        autosize(textarea);
+        textarea.addEventListener("input", () => autosize(textarea));
+        textarea.dataset.autosizeBound = "true";
+      });
+    };
+
+    const initAutosize = () => {
+      enhanceTextareas(document);
+    };
+
+    const addInitialBlocks = () => {
+      const defaults = [
+        { template: "week-plan-template", container: "weekly-planner-container", count: 1 },
+        { template: "energy-row-template", container: "energy-log-body", count: 3 },
+        { template: "mood-row-template", container: "mood-log-body", count: 2 },
+        { template: "declutter-row-template", container: "declutter-body", count: 2 },
+        { template: "task-row-template", container: "task-matrix-body", count: 3 },
+        { template: "procrastination-template", container: "procrastination-container", count: 1 },
+        { template: "timeblock-row-template", container: "timeblock-body", count: 6 },
+        { template: "pomodoro-row-template", container: "pomodoro-body", count: 4 },
+        { template: "tool-row-template", container: "tool-body", count: 3 },
+        { template: "habit-template", container: "habit-container", count: 2 },
+        { template: "goal-template", container: "goal-container", count: 1 },
+        { template: "stack-row-template", container: "habit-stack-body", count: 3 },
+        { template: "strengths-template", container: "strengths-container", count: 1 },
+        { template: "wins-template", container: "wins-container", count: 2 },
+        { template: "wins-weekly-template", container: "wins-weekly-container", count: 1 }
+      ];
+
+      defaults.forEach(({ template, container, count }) => {
+        const tpl = document.getElementById(template);
+        const target = document.getElementById(container);
+        if (!tpl || !target) return;
+        for (let i = 0; i < count; i += 1) {
+          const node = tpl.content.cloneNode(true);
+          target.appendChild(node);
+        }
+      });
+    };
+
+    const handleCloners = () => {
+      document.querySelectorAll('[data-action="clone"]').forEach((button) => {
+        button.addEventListener("click", () => {
+          const templateId = button.dataset.template;
+          const containerId = button.dataset.container;
+          const template = document.getElementById(templateId);
+          const container = document.getElementById(containerId);
+          if (!template || !container) return;
+          const clone = template.content.cloneNode(true);
+          container.appendChild(clone);
+          enhanceTextareas(clone);
+          attachFieldListeners(clone);
+          const parentSection = button.closest(".workbook-section");
+          if (parentSection) updateSectionCompletion(parentSection, { silence: true });
+          queueSnapshot();
+        });
+      });
+    };
+
+    const handleBurnoutChecklist = () => {
+      const checklist = document.querySelector("[data-checklist]");
+      const counter = document.getElementById("burnout-count");
+      if (!checklist || !counter) return;
+      checklist.addEventListener("change", () => {
+        const total = checklist.querySelectorAll("input:checked").length;
+        counter.textContent = total;
+      });
+    };
+
+    const serializeSnapshot = () => {
+      const main = document.querySelector("main");
+      if (!main) return "";
+      const clone = main.cloneNode(true);
+      clone.querySelectorAll("textarea").forEach((textarea) => {
+        textarea.textContent = textarea.value || "";
+      });
+      clone.querySelectorAll("input").forEach((input) => {
+        if (input.type === "checkbox" || input.type === "radio") {
+          if (input.checked) {
+            input.setAttribute("checked", "checked");
+          } else {
+            input.removeAttribute("checked");
+          }
+        } else {
+          input.setAttribute("value", input.value || "");
+        }
+      });
+      clone.querySelectorAll("select").forEach((select) => {
+        Array.from(select.options).forEach((option) => {
+          if (option.value === select.value) {
+            option.setAttribute("selected", "selected");
+          } else {
+            option.removeAttribute("selected");
+          }
+        });
+      });
+      clone.querySelectorAll("[data-sync-bound]").forEach((node) => node.removeAttribute("data-sync-bound"));
+      clone.querySelectorAll("[data-autosize-bound]").forEach((node) => node.removeAttribute("data-autosize-bound"));
+      return clone.innerHTML;
+    };
+
+    const hydrateRestoredFields = (scope = document) => {
+      scope.querySelectorAll("textarea").forEach((textarea) => {
+        textarea.value = textarea.textContent || "";
+      });
+      scope.querySelectorAll("input").forEach((input) => {
+        if (input.type === "checkbox" || input.type === "radio") {
+          input.checked = input.hasAttribute("checked");
+        } else {
+          input.value = input.getAttribute("value") || "";
+        }
+      });
+      scope.querySelectorAll("select").forEach((select) => {
+        const selectedOption = select.querySelector("option[selected]");
+        if (selectedOption) {
+          select.value = selectedOption.value;
+        }
+      });
+    };
+
+    const persistSnapshot = (force = false) => {
+      if (!force && !autosaveEnabled) return;
+      try {
+        const snapshot = serializeSnapshot();
+        if (snapshot) {
+          localStorage.setItem(SNAPSHOT_KEY, snapshot);
+        }
+      } catch (err) {
+        console.warn("Unable to save workbook locally", err);
+      }
+    };
+
+    const queueSnapshot = () => {
+      if (!autosaveEnabled) return;
+      clearTimeout(persistTimer);
+      persistTimer = setTimeout(() => persistSnapshot(), 800);
+    };
+
+    const attachFieldListeners = (scope = document) => {
+      scope.querySelectorAll("input, textarea, select").forEach((el) => {
+        const eventName = el.tagName === "SELECT" || el.type === "checkbox" ? "change" : "input";
+        if (el.dataset.syncBound === "true") return;
+        el.addEventListener(eventName, (event) => {
+          queueSnapshot();
+          const section = event.target.closest(".workbook-section");
+          if (section) updateSectionCompletion(section);
+        });
+        el.dataset.syncBound = "true";
+      });
+      scope.querySelectorAll('[contenteditable="true"]').forEach((node) => {
+        if (node.dataset.syncBound === "true") return;
+        node.addEventListener("input", (event) => {
+          queueSnapshot();
+          const section = event.target.closest(".workbook-section");
+          if (section) updateSectionCompletion(section);
+        });
+        node.dataset.syncBound = "true";
+      });
+    };
+
+    const restoreSnapshot = () => {
+      let snapshot = null;
+      try {
+        snapshot = localStorage.getItem(SNAPSHOT_KEY);
+      } catch (err) {
+        snapshot = null;
+      }
+      if (!snapshot) return false;
+      const main = document.querySelector("main");
+      if (!main) return false;
+      main.innerHTML = snapshot;
+      hydrateRestoredFields(main);
+      return true;
+    };
+
+    const collectWorkbookData = () => {
+      const payload = {
+        generatedAt: new Date().toISOString(),
+        theme: bodyEl.dataset.theme || "light",
+        fields: {},
+        editables: {},
+      };
+
+      document.querySelectorAll("input, textarea, select").forEach((el, index) => {
+        const key = el.id || el.name || `${el.tagName.toLowerCase()}-${index}`;
+        const value = el.type === "checkbox" ? el.checked : el.value;
+        payload.fields[key] = value;
+      });
+
+      document.querySelectorAll('[contenteditable="true"]').forEach((node, index) => {
+        const key = node.dataset.saveKey || `editable-${index}`;
+        payload.editables[key] = node.innerText.trim();
+      });
+
+      return payload;
+    };
+
+    const formatProgressToText = (payload) => {
+      const lines = [
+        "Focus Forward Workbook Snapshot",
+        `Saved: ${payload.generatedAt}`,
+        `Theme: ${payload.theme}`,
+        "",
+        "Fields:",
+      ];
+
+      Object.entries(payload.fields).forEach(([key, value]) => {
+        lines.push(`- ${key}: ${value}`);
+      });
+
+      lines.push("", "Editable blocks:");
+      Object.entries(payload.editables).forEach(([key, value]) => {
+        lines.push(`- ${key}: ${value}`);
+      });
+
+      return lines.join("
+");
+    };
+
+    const downloadProgress = () => {
+      persistSnapshot(true);
+      const data = collectWorkbookData();
+      const formatSelect = document.getElementById("save-format");
+      const format = formatSelect ? formatSelect.value : "json";
+      const isText = format === "txt";
+      const fileBody = isText ? formatProgressToText(data) : JSON.stringify(data, null, 2);
+      const mime = isText ? "text/plain" : "application/json";
+      const extension = isText ? "txt" : "json";
+      const blob = new Blob([fileBody], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const stamp = new Date().toISOString().slice(0, 10);
+      link.href = url;
+      link.download = `focus-forward-progress-${stamp}.${extension}`;
+      link.click();
+      URL.revokeObjectURL(url);
+    };
+
+    const updateThemeButton = () => {
+      const toggleBtn = document.getElementById("theme-toggle");
+      if (!toggleBtn) return;
+      const isDark = bodyEl.dataset.theme === "dark";
+      toggleBtn.setAttribute("aria-pressed", isDark);
+      toggleBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+    };
+
+    const setTheme = (theme) => {
+      bodyEl.dataset.theme = theme;
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (err) {
+        // ignore storage errors
+      }
+      updateThemeButton();
+    };
+
+    const toggleTheme = () => {
+      const nextTheme = bodyEl.dataset.theme === "dark" ? "light" : "dark";
+      setTheme(nextTheme);
+    };
+
+    const openOverlayElement = (overlay) => {
+      if (!overlay) return;
+      overlay.classList.remove("hidden");
+      bodyEl.classList.add("overlay-open");
+      const focusTarget = overlay.querySelector(focusableSelector);
+      if (focusTarget) focusTarget.focus();
+    };
+
+    const closeOverlayElement = (overlay) => {
+      if (!overlay) return;
+      overlay.classList.add("hidden");
+      bodyEl.classList.remove("overlay-open");
+    };
+
+    const bindBackdropClose = (overlay, closeHandler) => {
+      if (!overlay) return;
+      overlay.addEventListener("click", (event) => {
+        if (event.target === overlay) {
+          closeHandler();
+        }
+      });
+    };
+
+    const registerEscapeClose = (overlay, closeHandler) => {
+      if (!overlay) return;
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !overlay.classList.contains("hidden")) {
+          closeHandler();
+        }
+      });
+    };
+
+    const showToast = (message) => {
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      const existingTimer = Number(toastEl.dataset.timerId) || 0;
+      clearTimeout(existingTimer);
+      const timerId = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2500);
+      toastEl.dataset.timerId = timerId;
+    };
+
+    const checkSectionCompleted = (section) => {
+      const controls = section.querySelectorAll('input:not([type="hidden"]), textarea, select, [contenteditable="true"]');
+      return Array.from(controls).some((control) => {
+        if (control.matches('[contenteditable="true"]')) {
+          return control.textContent.trim().length > 0;
+        }
+        if (control.type === "checkbox" || control.type === "radio") {
+          return control.checked;
+        }
+        return (control.value || "").trim().length > 0;
+      });
+    };
+
+    const updateSectionCompletion = (section, { silence } = {}) => {
+      if (!section) return;
+      const header = section.querySelector(".section-header");
+      if (!header) return;
+      const isComplete = checkSectionCompleted(section);
+      const wasComplete = sectionStates.get(section);
+      sectionStates.set(section, isComplete);
+      header.classList.toggle("completed", Boolean(isComplete));
+      if (isComplete && !wasComplete && !silence) {
+        const title = section.dataset.sectionTitle || header.querySelector("h2")?.textContent || "Section";
+        showToast(`${title} complete — great progress.`);
+      }
+      updateProgressDisplay();
+    };
+
+    const updateProgressDisplay = () => {
+      const completedCount = Array.from(sectionStates.values()).filter(Boolean).length;
+      if (navProgressText) {
+        navProgressText.textContent = `${completedCount} of ${SECTION_COUNT} sections completed`;
+      }
+      if (navProgressFill) {
+        const width = (completedCount / SECTION_COUNT) * 100;
+        navProgressFill.style.width = `${width}%`;
+      }
+    };
+
+    const setActiveNavLink = (sectionId) => {
+      navLinks.forEach((link) => {
+        const href = link.getAttribute("href");
+        link.classList.toggle("active-link", href === `#${sectionId}`);
+      });
+    };
+
+    const initSectionTracking = () => {
+      sectionElements = Array.from(document.querySelectorAll(".workbook-section"));
+      sectionElements.forEach((section, index) => {
+        section.dataset.sectionIndex = index;
+        if (!sectionStates.has(section)) {
+          sectionStates.set(section, false);
+        }
+      });
+
+      navLinks = Array.from(document.querySelectorAll(".top-nav a"));
+      navLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          const target = document.querySelector(link.getAttribute("href"));
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveNavLink(entry.target.id);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      sectionElements.forEach((section) => observer.observe(section));
+    };
+
+    const escapeHtml = (value = "") => value
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+    const getControlValue = (control) => {
+      if (!control) return "";
+      if (control.matches('[contenteditable="true"]')) {
+        return control.textContent.trim();
+      }
+      if (control.type === "checkbox") {
+        return control.checked ? "Yes" : "";
+      }
+      if (control.tagName === "SELECT") {
+        const option = control.selectedOptions[0];
+        return option ? option.textContent.trim() : control.value.trim();
+      }
+      return (control.value || "").trim();
+    };
+
+    const findControlForLabel = (label) => {
+      if (label.htmlFor) {
+        return document.getElementById(label.htmlFor);
+      }
+      let sibling = label.nextElementSibling;
+      while (sibling) {
+        if (sibling.matches?.('input, textarea, select')) {
+          return sibling;
+        }
+        if (sibling.querySelector) {
+          const nested = sibling.querySelector('input, textarea, select');
+          if (nested) return nested;
+        }
+        sibling = sibling.nextElementSibling;
+      }
+      return null;
+    };
+
+    const collectSummaryData = () => sectionElements.map((section) => {
+      const entries = [];
+      section.querySelectorAll(".field-label").forEach((label) => {
+        const control = findControlForLabel(label);
+        const value = getControlValue(control);
+        if (!value) return;
+        entries.push({ label: label.textContent.trim(), value });
+      });
+      section.querySelectorAll('[contenteditable="true"][data-label]').forEach((cell) => {
+        const value = cell.textContent.trim();
+        if (!value) return;
+        entries.push({ label: cell.dataset.label, value });
+      });
+      if (!entries.length) return null;
+      return {
+        title: section.dataset.sectionTitle || section.querySelector("h2")?.textContent || "Section",
+        entries,
+      };
+    }).filter(Boolean);
+
+    const buildSummaryMarkup = () => {
+      const data = collectSummaryData();
+      if (!data.length) {
+        return "<p>There’s nothing to summarise yet. Add a few notes and try again.</p>";
+      }
+      return data.map(({ title, entries }) => {
+        const body = entries.map((entry) => `<p><strong>${escapeHtml(entry.label)}:</strong> ${escapeHtml(entry.value)}</p>`).join("");
+        return `<article><h3>${escapeHtml(title)}</h3>${body}</article>`;
+      }).join("");
+    };
+
+    const buildSummaryText = () => {
+      const data = collectSummaryData();
+      if (!data.length) {
+        return "There’s nothing to summarise yet. Add a few notes and try again.";
+      }
+      return data.map(({ title, entries }) => {
+        const lines = entries.map((entry) => `- ${entry.label}: ${entry.value}`);
+        return `${title}\n${lines.join("\n")}`;
+      }).join("\n\n");
+    };
+
+    const startAutosaveTimer = () => {
+      clearInterval(autosaveTimer);
+      if (!autosaveEnabled) return;
+      autosaveTimer = setInterval(() => persistSnapshot(true), AUTOSAVE_INTERVAL);
+    };
+
+    const setAutosavePreference = (isEnabled, { persist } = { persist: true }) => {
+      autosaveEnabled = isEnabled;
+      if (persist) {
+        try {
+          localStorage.setItem(AUTOSAVE_PREF_KEY, isEnabled ? "on" : "off");
+        } catch (err) {
+          // ignore storage errors
+        }
+      }
+      const toggle = document.getElementById("autosave-toggle");
+      if (toggle) toggle.checked = isEnabled;
+      startAutosaveTimer();
+      if (isEnabled) persistSnapshot(true);
+    };
+
+    const openSummary = () => {
+      if (!summaryOverlay || !summaryContent) return;
+      summaryContent.innerHTML = buildSummaryMarkup();
+      openOverlayElement(summaryOverlay);
+    };
+
+    const closeSummary = () => {
+      closeOverlayElement(summaryOverlay);
+    };
+
+    const openSaveConfirm = () => openOverlayElement(saveOverlay);
+    const closeSaveConfirm = () => closeOverlayElement(saveOverlay);
+
+    const openTutorial = () => openOverlayElement(tutorialOverlay);
+    const closeTutorial = (persist = true) => {
+      closeOverlayElement(tutorialOverlay);
+      const fallback = document.getElementById("tutorial-launch-secondary");
+      if (fallback) fallback.focus();
+      if (persist) {
+        try {
+          localStorage.setItem(TUTORIAL_KEY, "seen");
+        } catch (err) {
+          // ignore storage errors
+        }
+      }
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      navProgressText = document.getElementById("nav-progress-text");
+      navProgressFill = document.getElementById("nav-progress-fill");
+      toastEl = document.getElementById("toast");
+      tutorialOverlay = document.getElementById("tutorial-overlay");
+      saveOverlay = document.getElementById("save-confirm-overlay");
+      summaryOverlay = document.getElementById("summary-overlay");
+      summaryContent = document.getElementById("summary-content");
+
+      const restored = restoreSnapshot();
+      if (!restored) {
+        addInitialBlocks();
+      }
+      hydrateRestoredFields(document);
+      initAutosize();
+      handleCloners();
+      handleBurnoutChecklist();
+      attachFieldListeners(document);
+
+      navLinks = Array.from(document.querySelectorAll(".top-nav a"));
+      sectionElements = Array.from(document.querySelectorAll(".workbook-section"));
+      sectionElements.forEach((section) => sectionStates.set(section, false));
+      sectionElements.forEach((section) => updateSectionCompletion(section, { silence: true }));
+      initSectionTracking();
+      if (sectionElements[0]) {
+        setActiveNavLink(sectionElements[0].id);
+      }
+      updateProgressDisplay();
+
+      const saveBtn = document.getElementById("save-progress");
+      const confirmSaveBtn = document.getElementById("confirm-save");
+      const printBtn = document.getElementById("print-export");
+      const tutorialBtn = document.getElementById("tutorial-launch-secondary");
+      const themeBtn = document.getElementById("theme-toggle");
+      const autosaveToggleEl = document.getElementById("autosave-toggle");
+      const summaryBtn = document.getElementById("summary-view");
+      const summaryDownloadBtn = document.getElementById("summary-download");
+      const startPlanBtn = document.getElementById("start-plan");
+
+      if (saveBtn) saveBtn.addEventListener("click", openSaveConfirm);
+      if (confirmSaveBtn) confirmSaveBtn.addEventListener("click", () => {
+        downloadProgress();
+        closeSaveConfirm();
+      });
+      if (printBtn) printBtn.addEventListener("click", () => window.print());
+      if (tutorialBtn) tutorialBtn.addEventListener("click", openTutorial);
+      if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
+      if (summaryBtn) summaryBtn.addEventListener("click", openSummary);
+      if (summaryDownloadBtn) {
+        summaryDownloadBtn.addEventListener("click", () => {
+          const text = buildSummaryText();
+          const blob = new Blob([text], { type: "text/plain" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          const stamp = new Date().toISOString().slice(0, 10);
+          link.href = url;
+          link.download = `focus-forward-summary-${stamp}.txt`;
+          link.click();
+          URL.revokeObjectURL(url);
+        });
+      }
+      if (startPlanBtn) {
+        startPlanBtn.addEventListener("click", () => {
+          const target = document.getElementById("section-1");
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+      if (autosaveToggleEl) {
+        autosaveToggleEl.addEventListener("change", (event) => {
+          setAutosavePreference(event.target.checked);
+        });
+      }
+
+      if (tutorialOverlay) {
+        tutorialOverlay.addEventListener("click", (event) => {
+          const target = event.target;
+          if (!(target instanceof HTMLElement)) return;
+          if (target.dataset.action === "close-overlay") {
+            closeTutorial(true);
+          }
+          if (target.dataset.action === "dismiss-overlay") {
+            closeTutorial(false);
+          }
+        });
+        bindBackdropClose(tutorialOverlay, () => closeTutorial(false));
+        registerEscapeClose(tutorialOverlay, () => closeTutorial(false));
+      }
+
+      if (saveOverlay) {
+        bindBackdropClose(saveOverlay, closeSaveConfirm);
+        registerEscapeClose(saveOverlay, closeSaveConfirm);
+        document.querySelectorAll('[data-overlay-dismiss="save"]').forEach((btn) => btn.addEventListener("click", closeSaveConfirm));
+      }
+
+      if (summaryOverlay) {
+        bindBackdropClose(summaryOverlay, closeSummary);
+        registerEscapeClose(summaryOverlay, closeSummary);
+        document.querySelectorAll('[data-overlay-dismiss="summary"]').forEach((btn) => btn.addEventListener("click", closeSummary));
+      }
+
+      let storedTheme = "light";
+      try {
+        storedTheme = localStorage.getItem(THEME_KEY) || "light";
+      } catch (err) {
+        storedTheme = "light";
+      }
+      setTheme(storedTheme);
+
+      let storedAutosave = "on";
+      try {
+        storedAutosave = localStorage.getItem(AUTOSAVE_PREF_KEY) || "on";
+      } catch (err) {
+        storedAutosave = "on";
+      }
+      setAutosavePreference(storedAutosave !== "off", { persist: false });
+      startAutosaveTimer();
+
+      let hasSeenTutorial = false;
+      try {
+        hasSeenTutorial = Boolean(localStorage.getItem(TUTORIAL_KEY));
+      } catch (err) {
+        hasSeenTutorial = false;
+      }
+      if (!hasSeenTutorial) {
+        setTimeout(openTutorial, 600);
+      }
+    });
+  </script>
+</body>
+</html>
